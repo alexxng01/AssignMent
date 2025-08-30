@@ -1,0 +1,6 @@
+<!-- public/favicon.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#4F46E5"/>
+  <path d="M32 8L4 20l28 12 28-12-28-12z" fill="white"/>
+  <path d="M12 28v10c0 5 9 10 20 10s20-5 20-10V28l-20 9-20-9z" fill="white"/>
+</svg>
