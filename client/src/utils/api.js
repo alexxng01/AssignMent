@@ -1,7 +1,7 @@
 import axios from "axios";
 
 // Set base URL for API
-const API_BASE_URL = "http://localhost:5001/api";
+const API_BASE_URL = "/api";
 
 // Create Axios instance
 const api = axios.create({ baseURL: API_BASE_URL });
@@ -27,7 +27,10 @@ api.interceptors.request.use(
 
 // ------------------- AUTH -------------------
 export const authAPI = {
-  login: (credentials) => api.post("/auth/login", credentials),
+  login: (credentials) => {
+    console.log('Sending login request with:', { email: credentials.email, passwordLength: credentials.password.length });
+    return api.post("/auth/login", credentials);
+  },
   verify: () => api.get("/auth/verify"),
 };
 
@@ -55,12 +58,27 @@ export const instructorAPI = {
   getCourses: () => api.get("/instructor/courses"),
   getDashboardStats: () => api.get("/instructor/dashboard"),
   createCourse: (courseData) => api.post("/instructor/course", courseData),
+  createAssignment: (assignmentData) => {
+    const formData = new FormData();
+    Object.keys(assignmentData).forEach((key) => {
+      if (key === 'attachments') {
+        assignmentData.attachments.forEach(file => formData.append('attachments', file));
+      } else {
+        formData.append(key, assignmentData[key]);
+      }
+    });
+    return api.post("/instructor/assignment", formData);
+  },
+  getAssignments: () => api.get("/instructor/assignments"),
+  getSubmissions: () => api.get("/instructor/submissions"),
+  gradeSubmission: (gradeData) => api.post("/instructor/grade-submission", gradeData),
 };
 
 // ------------------- STUDENT -------------------
 export const studentAPI = {
   getDashboard: () => api.get("/student/dashboard"),
   getCourses: () => api.get("/student/courses"),
+  getAssignments: () => api.get("/student/assignments"),
   submitAssignment: (submissionData) => {
     const formData = new FormData();
     Object.keys(submissionData).forEach((key) => {
@@ -69,6 +87,7 @@ export const studentAPI = {
     return api.post("/student/submit-assignment", formData);
   },
   getGrades: () => api.get("/student/grades"),
+  getSubmissions: () => api.get("/student/submissions"),
 };
 
 // ------------------- CONTACT -------------------
@@ -101,6 +120,8 @@ export const userAPI = {
     return api.put("/user/profile", formData);
   },
 };
+
+export { api };
 
 export default {
   authAPI,

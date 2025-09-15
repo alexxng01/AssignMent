@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useAuth } from '../context/useAuth';
 import { useNavigate } from 'react-router-dom';
 import { EyeIcon, EyeSlashIcon, ArrowLeftIcon } from '@heroicons/react/24/outline';
-import axios from 'axios';
+import { api } from '../utils/api';
 
 const Login = () => {
   const [formData, setFormData] = useState({ email: '', password: '' });
@@ -15,7 +15,7 @@ const Login = () => {
   useEffect(() => {
     const checkServer = async () => {
       try {
-        await axios.get('/health');
+        await api.get('/health');
         setServerOnline(true);
       } catch {
         setServerOnline(false);
@@ -60,7 +60,11 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    await login({ email: formData.email, password: formData.password });
+    try {
+      await login({ email: formData.email, password: formData.password });
+    } catch  {
+      // Error is handled in AuthContext
+    }
   };
 
   return (
@@ -123,6 +127,7 @@ const Login = () => {
                 required
                 className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 pr-10"
                 placeholder="Enter your password"
+                autocomplete="current-password"
               />
               <button
                 type="button"

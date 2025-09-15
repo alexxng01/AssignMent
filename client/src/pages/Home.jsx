@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { contactAPI } from "../utils/api";
+import favicon from "../assets/favicon.svg"
+import myImage from "../assets/image.png"
 
 const Home = () => {
   const [form, setForm] = useState({
@@ -34,7 +36,7 @@ const Home = () => {
       {/* Navbar */}
       <nav className="bg-gradient-to-r from-blue-900 via-blue-700 to-indigo-700 text-white shadow py-4 px-6 flex  items-center justify-between">
         <div className="flex items-center space-x-3">
-          <img src="../../public/favicon.svg" alt="School Logo" className="h-10 w-10 rounded-full" />
+          <img src={favicon} alt="School Logo" className="h-10 w-10 rounded-full" />
           <span className="text-xl font-bold text-white-700">EduManage School</span>
         </div>
         <div className="flex items-center space-x-6">
@@ -69,7 +71,7 @@ const Home = () => {
             className="flex-1 mt-12 md:mt-0"
           >
             <img
-              src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1"
+              src={myImage}
               alt="Students learning"
               className="rounded-2xl shadow-lg"
             />

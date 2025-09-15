@@ -1,7 +1,9 @@
 import mongoose from 'mongoose';
 import User from './models/User.js';
 import Course from './models/Course.js';
+import Assignment from './models/Assignment.js';
 import dotenv from 'dotenv';
+import bcrypt from 'bcryptjs';
 
 dotenv.config();
 
@@ -15,23 +17,25 @@ const seedData = async () => {
     // Clear existing data
     await User.deleteMany({});
     await Course.deleteMany({});
+    await Assignment.deleteMany({});
     console.log('Cleared existing data');
 
     // Create admin user
     const admin = new User({
       name: 'System Administrator',
-      email: 'alex@gmail.com',
-      password: '123456',
+      email: 'admin@school.com',
+      password: await bcrypt.hash('123456', 10),
       role: 'admin'
     });
     await admin.save();
     console.log('Admin user created');
 
     // Create instructor users
+    const instructorPassword = await bcrypt.hash('123456', 10);
     const instructor1 = new User({
       name: 'Dr. Sarah Johnson',
       email: 'sarah@gmail.com',
-      password: '123456',
+      password: instructorPassword,
       role: 'instructor',
       createdBy: admin._id
     });
@@ -40,7 +44,7 @@ const seedData = async () => {
     const instructor2 = new User({
       name: 'Prof. Michael Brown',
       email: 'michael@gmail.com',
-      password: '123456',
+      password: instructorPassword,
       role: 'instructor',
       createdBy: admin._id
     });
@@ -48,11 +52,14 @@ const seedData = async () => {
     console.log('Instructor users created');
 
     // Create student users
+    const studentPassword1 = await bcrypt.hash('123456', 10);
+    const studentPassword2 = await bcrypt.hash('123456', 10);
+    const studentPassword3 = await bcrypt.hash('123456', 10);  // Changed to '123456' for alex@school.com
     const students = [
       {
         name: 'John Smith',
         email: 'student1@gmail.com',
-        password: '123456',
+        password: studentPassword1,
         role: 'student',
         admissionData: {
           studentId: 'STU001',
@@ -67,7 +74,7 @@ const seedData = async () => {
       {
         name: 'Rahul Mahato',
         email: 'emma@school.com',
-        password: '123456',
+        password: studentPassword2,
         role: 'student',
         admissionData: {
           studentId: 'STU002',
@@ -82,7 +89,7 @@ const seedData = async () => {
       {
         name: 'Alex ',
         email: 'alex@school.com',
-        password: 'student123',
+        password: studentPassword3,  // Now '123456'
         role: 'student',
         admissionData: {
           studentId: 'STU003',
@@ -141,6 +148,45 @@ const seedData = async () => {
 
     const createdCourses = await Course.insertMany(courses);
     console.log('Courses created');
+
+    // Create sample assignments
+    const assignments = [
+      {
+        title: 'Calculus Homework 1',
+        description: 'Complete exercises 1-10 from chapter 3. Show all work and provide detailed solutions.',
+        course: createdCourses[0]._id, // Advanced Mathematics
+        instructor: instructor1._id,
+        dueDate: new Date('2024-02-15'),
+        attachments: []
+      },
+      {
+        title: 'Physics Lab Report',
+        description: 'Write a complete lab report for the pendulum experiment. Include hypothesis, procedure, data analysis, and conclusion.',
+        course: createdCourses[1]._id, // Physics Laboratory
+        instructor: instructor2._id,
+        dueDate: new Date('2024-02-20'),
+        attachments: []
+      },
+      {
+        title: 'Literature Analysis Essay',
+        description: 'Write a 1000-word essay analyzing the themes in "To Kill a Mockingbird". Include textual evidence and citations.',
+        course: createdCourses[2]._id, // English Literature
+        instructor: instructor1._id,
+        dueDate: new Date('2024-02-25'),
+        attachments: []
+      },
+      {
+        title: 'Algebra Problem Set',
+        description: 'Solve all problems in the algebra worksheet. Focus on quadratic equations and inequalities.',
+        course: createdCourses[0]._id, // Advanced Mathematics
+        instructor: instructor1._id,
+        dueDate: new Date('2024-03-01'),
+        attachments: []
+      }
+    ];
+
+    await Assignment.insertMany(assignments);
+    console.log('Sample assignments created');
 
     // Update students with assigned courses
     await User.findByIdAndUpdate(createdStudents[0]._id, {

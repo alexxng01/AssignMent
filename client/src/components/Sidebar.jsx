@@ -41,6 +41,7 @@ const Sidebar = ({ currentPage, onPageChange }) => {
           { id: 'assignments', label: 'Assignments', icon: DocumentTextIcon },
           { id: 'create-course', label: 'Create Course', icon: FolderPlusIcon },
           { id: 'submissions', label: 'Submissions', icon: InboxIcon },
+          { id: 'settings', label: 'Settings', icon: Cog6ToothIcon },
         ];
       case 'student':
         return [
@@ -49,6 +50,7 @@ const Sidebar = ({ currentPage, onPageChange }) => {
           { id: 'assignments', label: 'Assignments', icon: DocumentTextIcon },
           { id: 'grades', label: 'My Grades', icon: ChartBarIcon },
           { id: 'submissions', label: 'Submit Work', icon: InboxIcon },
+          { id: 'settings', label: 'Settings', icon: Cog6ToothIcon },
         ];
       default:
         return commonItems;

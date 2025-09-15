@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
 import User from './server/models/User.js'; // Adjust path if needed
 
-const MONGO_URI = 'mongodb://localhost:27017/YOUR_DB_NAME'; // Replace with your DB name
+const MONGO_URI = 'mongodb://localhost:27017/school_Assignment'; // Updated DB name
 
 const students = [
   { email: 'emma@school.com', password: '123456' },

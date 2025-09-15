@@ -7,7 +7,7 @@ export const updateProfile = async (req, res) => {
 
     if (req.file) {
       // Save image path or URL
-      updates.profileImageUrl = `/uploads/${req.file.filename}`;
+      updates.profileImageUrl = `http://localhost:5001/uploads/${req.file.filename}`;
     }
     if (req.body.name) updates.name = req.body.name;
     if (req.body.email) updates.email = req.body.email;

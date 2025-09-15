@@ -29,7 +29,13 @@ export const login = async (req, res) => {
     res.status(200).json({
       success: true,
       token,
-      user: { id: user._id, name: user.name, email: user.email, role: user.role }
+      user: { 
+        id: user._id, 
+        name: user.name, 
+        email: user.email, 
+        role: user.role,
+        profileImageUrl: user.profileImageUrl 
+      }
     });
   } catch (error) {
     console.error('Login error:', error);

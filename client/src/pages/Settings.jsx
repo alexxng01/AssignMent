@@ -15,7 +15,6 @@ const Settings = () => {
   const name = user?.name;
   const email = user?.email;
   const role = user?.role;
-  const id = user?.id || user?._id;
 
   const handleImageClick = () => {
     fileInputRef.current.click();
@@ -29,12 +28,15 @@ const Settings = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!profileImage) {
+      setError('Please select an image to upload.');
+      return;
+    }
     setLoading(true);
     setSuccess('');
     setError('');
     try {
-      const profileData = { id, role };
-      if (profileImage) profileData.profileImage = profileImage;
+      const profileData = { profileImage };
       const res = await userAPI.updateProfile(profileData);
       if (res.data && res.data.profileImageUrl) {
         updateUserProfile({ profileImageUrl: res.data.profileImageUrl });

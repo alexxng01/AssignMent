@@ -48,6 +48,10 @@ const userSchema = new mongoose.Schema({
     ref: 'Course',
     default: []
   }],
+  profileImageUrl: {
+    type: String,
+    default: null
+  },
   createdBy: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'User',
